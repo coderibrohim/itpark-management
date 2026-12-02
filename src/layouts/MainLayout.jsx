@@ -1,18 +1,19 @@
-import React from 'react'
-import Navbar from '../components/Navbar'
-import Sidebar from '../components/Sidebar'
-import { Outlet } from 'react-router-dom'
+import Navbar from "../components/Navbar";
+import Sidebar from "../components/Sidebar";
+import { Outlet } from "react-router-dom";
 
 function MainLayout() {
   return (
     <div>
       <Navbar />
-      <div>
+      <div className="flex">
         <Sidebar />
-        <Outlet />
+        <main className="flex-1 p-6">
+          <Outlet />
+        </main>
       </div>
     </div>
   );
 }
 
-export default MainLayout
+export default MainLayout;

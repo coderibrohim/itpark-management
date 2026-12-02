@@ -1,16 +1,47 @@
-# React + Vite
+# IT Park Management
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+React + Vite + Tailwind + Firebase (Auth, Firestore).
 
-Currently, two official plugins are available:
+## Ishga tushirish
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+```bash
+npm install
+npm run dev
+```
 
-## React Compiler
+`.env` faylida `VITE_FIREBASE_*` o'zgaruvchilari bo'lishi kerak.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+## Firestore
 
-## Expanding the ESLint configuration
+Kolleksiyalar: `users`, `students`, `teachers`, `groups`, `attendance`.
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+`firestore.rules` faylidagi qoidalarni Firebase Console → Firestore → Rules
+bo'limiga joylab, **Publish** qiling (yoki `firebase deploy --only firestore:rules`).
+
+## Birinchi admin
+
+Ro'yxatdan o'tgan hamma foydalanuvchi `student` roli bilan yaratiladi.
+Admin qilish uchun Firebase Console → Firestore → `users/{uid}` hujjatida
+`role` maydonini `admin` ga o'zgartiring (kichik harf, bo'sh joysiz).
+
+## Rollar
+
+| Sahifa      | admin | teacher | student |
+|-------------|:-----:|:-------:|:-------:|
+| Dashboard   |   ✅  |    ✅   | ✅ (o'z profili, davomati, guruhdoshlari) |
+| Students    |   ✅  |    ✅   |    ❌   |
+| Groups      |   ✅  |    ✅   |    ❌   |
+| Attendance  |   ✅  |    ✅   |    ❌   |
+| Teachers    |   ✅  |    ❌   |    ❌   |
+
+## Student o'z ma'lumotlarini ko'rishi uchun
+
+1. Admin/teacher Students sahifasida studentni **email** bilan qo'shadi.
+2. Student aynan shu email bilan ro'yxatdan o'tadi (`/register`).
+3. Student kirganda Dashboard'da profil, oylik davomat va guruhdoshlari ko'rinadi.
+
+Eslatma: eski studentlarga email qo'shish uchun Edit tugmasini bosing.
+
+O'zi ro'yxatdan o'tgan student birinchi kirganda `students` kolleksiyasida
+avtomatik (guruhsiz) yozuv yaratiladi. Admin uni Students sahifasida topib,
+Edit orqali guruhga biriktiradi.
